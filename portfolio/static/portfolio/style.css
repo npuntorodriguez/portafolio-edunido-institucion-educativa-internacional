@@ -1,0 +1,91 @@
+/* --- 1. ESTILOS GLOBALES (Body y Tipografía) --- */
+
+body {
+    /* Color de letra: Gris oscuro azulado (ej. un tono de #343a40) */
+    color: #383d47; 
+    /* Fondo limpio */
+    background-color: #96d8b0; 
+    font-family: 'Inter', sans-serif;
+    }
+    .bg-primary {
+    background-color: #ffd4d4 !important; /* Rosado claro */
+    color: #ffffff !important;             /* Texto oscuro para buen contraste */
+    font-weight: 1500 !important;           /* Negrita en el header */
+    border-bottom: 4px solid #ffc1df;
+}
+#clases .card-title.text-primary {
+    color: #96d8b0 !important; /* Rosado Pastel Suave */
+    font-weight: bold;
+}
+#clases .card {
+    max-width: 350px; /* Limita el ancho para que el centrado sea visible en pantallas grandes */
+    margin-left: auto;
+    margin-right: auto;
+    /* Estilos existentes */
+    box-shadow: 0 .125rem .25rem rgba(0,0,0,.075)!important; /* Reemplaza el shadow-sm de Bootstrap */
+}
+
+/* Aplicamos negrita al texto que usa la clase 'text-white' de Bootstrap 
+   para mejorar el contraste, como en el Header. */
+.text-white {
+    font-weight: 1500
+     !important; /* Negrita más fuerte */
+}
+.form-check-input:checked {
+    background-color: #1a928c !important; /* Verde de Bootstrap para el círculo */
+    border-color: #fbbbbb !important;
+}
+#total-a-pagar {
+    color: #ffffff !important; /* HotPink, un rosado vibrante */
+    display: inline-block;
+    font-weight: bolder !important; /* Aseguramos que se vea bien */
+}
+
+/* --- 2. CLASES DE LA CALCULADORA --- */
+
+/* Clase para el efecto de resaltado en el total a pagar */
+.resaltado {
+    color: #27a98d !important; /* Azul de Bootstrap */
+    font-weight: 700 !important; /* Extra negrita para destacar */
+    transition: color 0.3s ease-in-out; /* Transición para un cambio de color más suave */
+}
+.ver-detalle {
+    --bs-btn-color: #20c997; /* Texto e borde (verde menta) */
+    --bs-btn-border-color: #20c997;
+    --bs-btn-hover-bg: #20c997;
+    --bs-btn-hover-border-color: #20c997;
+    --bs-btn-hover-color: #fff; /* Texto blanco al pasar el mouse */
+    --bs-btn-active-bg: #1c9b76;
+    --bs-btn-active-border-color: #1c9b76;
+    
+    /* Pequeño ajuste visual */
+    font-weight: 500;
+}
+
+/* Ocultar los detalles por defecto */
+.detalle-oculto {
+    display: none;
+    padding-left: 10px;
+    border-left: 2px solid #ffbbe5; /* Línea de color info de Bootstrap */
+}
+
+/* Estilos de la calculadora para un mejor aspecto */
+#calculadora .shadow-lg {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+}
+
+#btn-calcular {
+    background-color: #27a98d; /* Verde de Bootstrap */
+    border-color: #ffc1df;
+    transition: all 0.4s ease;
+}
+
+#btn-calcular:hover {
+    transform: scale(1.02);
+}
+
+#total-a-pagar {
+    /* Aseguramos que el color inicial se vea bien antes de que el script lo cambie */
+    color: #56eb6f; /* Rojo de Bootstrap, usado en tu HTML original */
+    display: inline-block;
+}

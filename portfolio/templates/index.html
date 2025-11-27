@@ -1,0 +1,589 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller Música en Colores y Sistema de Asistencia EDUNIDO</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'portfolio/style.css' %}"> 
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> 
+    <script src="{% static 'portfolio/scripts.js' %}"></script>
+    
+    </head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-full font-sans">
+
+    <header class="bg-primary text-white text-center py-4">
+        <h1 class="display-4">Taller Música en Colores de EDUNIDO</h1>
+        <p class="lead text-muted fw-bold mb-0">Horario de Base: Lunes, 10:00 AM - 11:00 AM (Hora Chile)</p>
+    </header>
+
+    <main class="container my-5">
+        
+        <section id="clases" class="row mb-5 justify-content-center">
+            <h2 class="text-center mb-4">Nuestras Clases</h2>
+            
+            <div class="col-12 col-md-6 col-lg-4 mb-4 d-flex">
+                <div class="card shadow-sm p-3 mx-auto w-100">
+                    <h3 class="card-title text-muted">Metalófono y Teclado</h3>
+                    <p class="card-text">Clases online con enfoque en el método de Música en Colores.</p>
+                    <button class="btn btn-outline-info btn-sm ver-detalle" data-detalle="#piano-detalle">Ver Detalle</button>
+                    <p id="piano-detalle" class="detalle-oculto mt-2 text-muted">Taller con Inscripciones disponibles desde Octubre a Junio ¡consulta por su cupo! para niños de 0 a 8 años de habla hispana ¡Revisa tu horario mas abajito!.</p>
+                </div>
+            </div>
+            
+        </section>
+
+        <section id="calculadora" class="row justify-content-center mb-5">
+            <div class="col-md-8 p-4 border rounded shadow-sm">
+                <h2 class="text-center mb-4">Calculadora de Inscripción</h2>
+                <div class="mb-3">
+                    <label for="selectorPais" class="form-label fw-bold">Selecciona tu País:</label>
+                    <select id="selectorPais" class="form-select">
+                        <option value="CLP">Chile (CLP)</option>
+                        <option value="ARS">Argentina (ARS)</option>
+                        <option value="MXN">México (MXN)</option>
+                        <option value="COP">Colombia (COP)</option>
+                        <option value="USD">EE. UU. (USD)</option>
+                        <option value="ECU">Ecuador (USD)</option>
+                        <option value="DOM">República Dominicana (DOP)</option>
+                        <option value="PRI">Puerto Rico (USD)</option>
+                    </select>
+                </div>
+                
+                <h4 class="mt-4">Selecciona tu Modalidad de Pago (9 meses lectivos):</h4>
+                <div class="mb-3 border p-3 rounded">
+                    
+                    <div class="form-check">
+                        <input class="form-check-input clase-selector" type="radio" name="modalidad_pago" value="153" id="pagoArancel" checked> 
+                        <label class="form-check-label" for="pagoArancel">
+                             Arancel Anual (Cubre los 9 meses lectivos) - $153 USD Total
+                        </label>
+                    </div>
+                    
+                    <div class="form-check">
+                        <input class="form-check-input clase-selector" type="radio" name="modalidad_pago" value="17" id="pagoMensual"> 
+                        <label class="form-check-label" for="pagoMensual">
+                             Pago Mensual (Cuota del mes) - $17 USD
+                        </label>
+                    </div>
+                    
+                </div>
+                
+                <button id="btn-calcular" class="btn btn-success mt-3">Calcular Total en Moneda Local</button>
+                <h4 class="mt-4 fw-bold">Total a Pagar: <span id="total-a-pagar" class="text fw-bold">$0</span></h4>
+                <p class="text lead mt-2 " id="nota-conversion">Selecciona tu país para ver el costo total y el horario local.</p> 
+            </div> 
+        </section>
+
+    </main>
+    
+    <section id="demo-pianito" class="container my-5 text-center p-5 bg-white rounded shadow-lg">
+        <h2 class="text-center mb-4 text-primary">🎹 Prueba Nuestro Demo de Música en Colores 🌈</h2>
+        <p class="lead">Aquí va el código interactivo (HTML/JavaScript) del piano.</p>
+        
+        <div id="piano-widget-container" class="mt-4 border p-4 bg-light">
+            <p class="text-muted"> (Si tienes el código HTML/iframe, insértalo aquí. Si no, déjalo así por ahora.)</p>
+        </div>
+        
+    </section>
+
+    <div class="container mx-auto px-4 py-6 max-w-6xl">
+        <header class="text-center mb-8">
+            <h1 id="titulo-sistema" class="text-4xl font-bold text-indigo-800 mb-2">Sistema de Asistencia Escolar de EDUNIDO</h1>
+            <p id="nombre-instituto" class="text-lg text-indigo-600">Instituto Educativo Internacional</p>
+        </header>
+
+        <nav class="flex justify-center mb-8">
+            <div class="bg-white rounded-lg shadow-md p-2 flex space-x-2">
+                <button id="btn-registro" class="px-6 py-3 bg-indigo-600 text-white rounded-lg font-medium transition-colors hover:bg-indigo-700"> 📝 Tomar Asistencia </button> 
+                <button id="btn-reportes" class="px-6 py-3 bg-gray-200 text-gray-700 rounded-lg font-medium transition-colors hover:bg-gray-300"> 📊 Ver Reportes </button>
+            </div>
+        </nav>
+
+        <div id="seccion-registro" class="bg-white rounded-xl shadow-lg p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">Registro de Asistencia</h2>
+            <div class="grid md:grid-cols-3 gap-4 mb-6 p-4 bg-gray-50 rounded-lg">
+                <div>
+                    <label for="select-profesor" class="block text-sm font-medium text-gray-700 mb-2">Profesor</label> 
+                    <select id="select-profesor" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"> 
+                        <option value="">Seleccionar profesor</option> 
+                        <option value="Angie García">Angie García</option> 
+                        <option value="Constanza Olivares">Constanza Olivares</option> 
+                        <option value="Estrella Solorza">Estrella Solorza</option> 
+                        <option value="Katherine Letelier">Katherine Letelier</option> 
+                        <option value="Natalia Rodríguez">Natalia Rodríguez</option> 
+                    </select>
+                </div>
+                <div>
+                    <label for="select-asignatura" class="block text-sm font-medium text-gray-700 mb-2">Asignatura</label> 
+                    <select id="select-asignatura" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"> 
+                        <option value="">Seleccionar asignatura</option> 
+                        <option value="Matemáticas">Matemáticas</option> 
+                        <option value="Lenguaje">Lenguaje</option> 
+                        <option value="Ciencias Naturales">Ciencias Naturales</option> 
+                        <option value="Ciencias Sociales">Ciencias Sociales</option> 
+                        <option value="Language">Language</option> 
+                        <option value="Science">Science</option> 
+                        <option value="Maths">Maths</option> 
+                        <option value="Word Study/social study">Word Study/Social Study</option> 
+                    </select>
+                </div>
+                <div>
+                    <label for="select-nivel" class="block text-sm font-medium text-gray-700 mb-2">Nivel/Curso</label> 
+                    <select id="select-nivel" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"> 
+                        <option value="">Seleccionar nivel</option> 
+                        <option value="1° Básico">1° Básico</option> 
+                        <option value="2° Básico">2° Básico</option> 
+                        <option value="3° Básico">3° Básico</option> 
+                        <option value="4° Básico">4° Básico</option> 
+                        <option value="5° Básico">5° Básico</option> 
+                        <option value="Kinder">Kinder</option> 
+                        <option value="1° Elementary">1° Elementary</option> 
+                        <option value="2° Elementary">2° Elementary</option> 
+                        <option value="3° Elementary">3° Elementary</option> 
+                        <option value="4° Elementary">4° Elementary</option> 
+                    </select>
+                </div>
+            </div>
+
+            <div id="lista-estudiantes" class="hidden">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-semibold text-gray-800">Lista de Estudiantes</h3>
+                    <div class="text-sm text-gray-600">
+                        <span class="inline-block bg-green-100 text-green-800 px-2 py-1 rounded mr-2">P = Presente</span> 
+                        <span class="inline-block bg-red-100 text-red-800 px-2 py-1 rounded mr-2">A = Ausente</span> 
+                        <span class="inline-block bg-yellow-100 text-yellow-800 px-2 py-1 rounded">J = Justificado</span>
+                    </div>
+                </div>
+                <div id="estudiantes-container" class="space-y-2 mb-6">
+                    </div>
+                <button id="btn-guardar-asistencia" class="w-full bg-green-600 text-white py-3 px-6 rounded-lg font-medium hover:bg-green-700 transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed"> 💾 Guardar Asistencia </button>
+            </div>
+        </div>
+
+        <div id="seccion-reportes" class="hidden">
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Reportes de Asistencia</h2>
+                
+                <div class="grid md:grid-cols-2 gap-4 mb-6 p-4 bg-gray-50 rounded-lg">
+                    <div>
+                        <label for="filtro-nivel" class="block text-sm font-medium text-gray-700 mb-2">Filtrar por Nivel</label> 
+                        <select id="filtro-nivel" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"> 
+                            <option value="">Todos los niveles</option> 
+                        </select>
+                    </div>
+                    <div>
+                        <label for="filtro-fecha" class="block text-sm font-medium text-gray-700 mb-2">Filtrar por Fecha</label> 
+                        <input type="date" id="filtro-fecha" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                </div>
+                
+                <div id="estadisticas-generales" class="grid md:grid-cols-4 gap-4 mb-6">
+                    </div>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full border-collapse border border-gray-300 rounded-lg overflow-hidden">
+                        <thead class="bg-indigo-600 text-white">
+                            <tr>
+                                <th class="border border-gray-300 px-4 py-3 text-left">Fecha</th>
+                                <th class="border border-gray-300 px-4 py-3 text-left">Profesor</th>
+                                <th class="border border-gray-300 px-4 py-3 text-left">Asignatura</th>
+                                <th class="border border-gray-300 px-4 py-3 text-left">Nivel</th>
+                                <th class="border border-gray-300 px-4 py-3 text-left">Estudiante</th>
+                                <th class="border border-gray-300 px-4 py-3 text-center">Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-reportes">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <div id="mensaje-estado" class="hidden fixed top-4 right-4 px-6 py-3 rounded-lg shadow-lg z-50"></div>
+    </div>
+    
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <p>© 2025 Taller Música en Colores de EDUNIDO.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Configuración por defecto
+        const defaultConfig = {
+            titulo_sistema: "Sistema de Asistencia Escolar",
+            nombre_instituto: "Instituto Educativo"
+        };
+
+        // 🔧 PERSONALIZA TUS DATOS AQUÍ 🔧
+        
+        // Lista de estudiantes por nivel - CAMBIA ESTOS NOMBRES POR LOS DE TU INSTITUTO
+        const estudiantesPorNivel = {
+            "1° Básico": ["Jamil Jadue Alarcón", "Nehemías Cofre Rivas", "Rafaella Fredes Vega", "Francisca Navarrete", "Sara Filipas", "Thomás Garrido García", "Eliette Guerrero Gómez", "Rebeca Pulido Valenzuela"],
+            "2° Básico": ["Pedro Sánchez", "Laura González", "Diego Fernández", "Carmen Ruiz", "Andrés Torres"],
+            "3° Básico": ["Valentina Castro", "Mateo Silva", "Isabella Morales", "Santiago Herrera", "Camila Vargas"],
+            "4° Básico": ["Nicolás Jiménez", "Antonia Mendoza", "Benjamín Ortega", "Francisca Rojas", "Tomás Guerrero"],
+            "5° Básico": ["Emilia Navarro", "Maximiliano Cruz", "Josefa Aguilar", "Sebastián Vega", "Catalina Flores"],
+            "Kinder": ["Ignacio Ramírez", "Martina Espinoza", "Felipe Cortés", "Javiera Parra", "Cristóbal Muñoz"],
+            "1° Elementary": ["Constanza Bravo", "Joaquín Peña", "Amparo Soto", "Vicente Carrasco", "Esperanza Valdés"],
+            "2° Elementary": ["Agustín Campos", "Renata Figueroa", "Clemente Ibarra", "Maite Cáceres", "Gaspar Molina"],
+            "3° Elementary": ["Florencia Sandoval", "Esteban Contreras", "Paloma Reyes", "Álvaro Fuentes", "Isidora Núñez"],
+            "4° Elementary": ["Rodrigo Bustamante", "Fernanda Araya", "Patricio Henríquez", "Bárbara Tapia", "Cristián Leiva"],
+            "Taller Música en Colores": ["Nuevo Estudiante", "Otro Estudiante"],
+            "Taller La Creación": ["Nuevo Estudiante", "Otro Estudiante"],
+            "Taller Tú Anatomía, Creación de Dios": ["Nuevo Estudiante", "Otro Estudiante"],
+            "Taller English for Moms": ["Nuevo Estudiante", "Otro Estudiante"],
+            "Taller de Teología": ["Nuevo Estudiante", "Otro Estudiante"]
+        
+        };
+        
+        let asistenciaData = [];
+        let currentAttendance = {};
+
+        // Elementos del DOM (Asegúrate de que el DOM esté listo antes de acceder a ellos)
+        const btnRegistro = document.getElementById('btn-registro');
+        const btnReportes = document.getElementById('btn-reportes');
+        const seccionRegistro = document.getElementById('seccion-registro');
+        const seccionReportes = document.getElementById('seccion-reportes');
+        const selectProfesor = document.getElementById('select-profesor');
+        const selectAsignatura = document.getElementById('select-asignatura');
+        const selectNivel = document.getElementById('select-nivel');
+        const listaEstudiantes = document.getElementById('lista-estudiantes');
+        const estudiantesContainer = document.getElementById('estudiantes-container');
+        const btnGuardarAsistencia = document.getElementById('btn-guardar-asistencia');
+        const filtroNivel = document.getElementById('filtro-nivel');
+        const filtroFecha = document.getElementById('filtro-fecha');
+        const tablaReportes = document.getElementById('tabla-reportes');
+        const estadisticasGenerales = document.getElementById('estadisticas-generales');
+        const mensajeEstado = document.getElementById('mensaje-estado');
+
+        // Configuración y funciones del SDK (Adaptadas para un entorno sin SDK real)
+        const dataHandler = {
+             onDataChanged(data) {
+                asistenciaData = data;
+                if (seccionReportes && !seccionReportes.classList.contains('hidden')) {
+                    actualizarReportes();
+                }
+            }
+        };
+
+        function render(config) {
+            document.getElementById('titulo-sistema').textContent = config.titulo_sistema || defaultConfig.titulo_sistema;
+            document.getElementById('nombre-instituto').textContent = config.nombre_instituto || defaultConfig.nombre_instituto;
+        }
+
+        // Simulación de window.dataSdk para evitar errores, ya que las funciones de guardar/cargar NO VAN A FUNCIONAR
+        // en un entorno local sin una base de datos real.
+        const window = {
+            dataSdk: {
+                init: async () => ({ isOk: true }),
+                create: async (data) => { 
+                    asistenciaData.push(data); // Simula guardar el dato
+                    return { isOk: true };
+                }
+            },
+            elementSdk: {
+                 init: async () => ({ isOk: true }) 
+            }
+        };
+        // FIN SIMULACIÓN
+
+        // Inicialización y Event Listeners (el resto de tu JS)
+        async function init() {
+            // ... (el código de inicialización de SDK y event listeners) ...
+            
+            // Inicializar Element SDK (Simulado)
+            if (window.elementSdk) {
+                await window.elementSdk.init({
+                    defaultConfig, render, mapToCapabilities: () => ({}), mapToEditPanelValues: () => new Map()
+                });
+            }
+
+            // Inicializar Data SDK (Simulado)
+            if (window.dataSdk) {
+                const result = await window.dataSdk.init(dataHandler);
+                if (!result.isOk) {
+                     console.error('Error al inicializar Data SDK');
+                }
+            }
+
+            setupEventListeners();
+            poblarFiltros();
+            mostrarSeccion('registro');
+        }
+
+        function setupEventListeners() {
+            btnRegistro.addEventListener('click', () => mostrarSeccion('registro'));
+            btnReportes.addEventListener('click', () => mostrarSeccion('reportes'));
+            
+            selectNivel.addEventListener('change', cargarEstudiantes);
+            btnGuardarAsistencia.addEventListener('click', guardarAsistencia);
+            
+            filtroNivel.addEventListener('change', actualizarReportes);
+            filtroFecha.addEventListener('change', actualizarReportes);
+        }
+
+        function mostrarSeccion(seccion) {
+            // ... (código de mostrarSeccion) ...
+            if (seccion === 'registro') {
+                seccionRegistro.classList.remove('hidden');
+                seccionReportes.classList.add('hidden');
+                btnRegistro.classList.add('bg-indigo-600', 'text-white');
+                btnRegistro.classList.remove('bg-gray-200', 'text-gray-700');
+                btnReportes.classList.add('bg-gray-200', 'text-gray-700');
+                btnReportes.classList.remove('bg-indigo-600', 'text-white');
+            } else {
+                seccionRegistro.classList.add('hidden');
+                seccionReportes.classList.remove('hidden');
+                btnReportes.classList.add('bg-indigo-600', 'text-white');
+                btnReportes.classList.remove('bg-gray-200', 'text-gray-700');
+                btnRegistro.classList.add('bg-gray-200', 'text-gray-700');
+                btnRegistro.classList.remove('bg-indigo-600', 'text-white');
+                actualizarReportes();
+            }
+        }
+
+        function cargarEstudiantes() {
+            // ... (código de cargarEstudiantes) ...
+            const nivel = selectNivel.value;
+            if (!nivel) {
+                listaEstudiantes.classList.add('hidden');
+                return;
+            }
+
+            const estudiantes = estudiantesPorNivel[nivel] || [];
+            estudiantesContainer.innerHTML = '';
+            currentAttendance = {};
+
+            estudiantes.forEach(estudiante => {
+                const div = document.createElement('div');
+                div.className = 'flex items-center justify-between p-3 bg-gray-50 rounded-lg';
+                div.innerHTML = `
+                    <span class="font-medium text-gray-800">${estudiante}</span>
+                    <div class="flex space-x-2">
+                        <button class="attendance-btn px-3 py-1 rounded text-sm font-medium bg-green-100 text-green-800 hover:bg-green-200" 
+                                data-estudiante="${estudiante}" data-estado="P">P</button>
+                        <button class="attendance-btn px-3 py-1 rounded text-sm font-medium bg-red-100 text-red-800 hover:bg-red-200" 
+                                data-estudiante="${estudiante}" data-estado="A">A</button>
+                        <button class="attendance-btn px-3 py-1 rounded text-sm font-medium bg-yellow-100 text-yellow-800 hover:bg-yellow-200" 
+                                data-estudiante="${estudiante}" data-estado="J">J</button>
+                    </div>
+                `;
+                estudiantesContainer.appendChild(div);
+
+                // Agregar event listeners a los botones
+                div.querySelectorAll('.attendance-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const estudiante = e.target.dataset.estudiante;
+                        const estado = e.target.dataset.estado;
+                        
+                        // Remover selección anterior
+                        div.querySelectorAll('.attendance-btn').forEach(b => {
+                            b.classList.remove('ring-2', 'ring-indigo-500');
+                        });
+                        
+                        // Agregar selección actual
+                        e.target.classList.add('ring-2', 'ring-indigo-500');
+                        
+                        // Guardar en currentAttendance
+                        currentAttendance[estudiante] = estado;
+                    });
+                });
+            });
+
+            listaEstudiantes.classList.remove('hidden');
+        }
+
+        async function guardarAsistencia() {
+            // ... (código de guardarAsistencia) ...
+            const profesor = selectProfesor.value;
+            const asignatura = selectAsignatura.value;
+            const nivel = selectNivel.value;
+
+            if (!profesor || !asignatura || !nivel) {
+                mostrarMensaje('Por favor completa todos los campos', 'error');
+                return;
+            }
+
+            if (Object.keys(currentAttendance).length === 0) {
+                mostrarMensaje('Por favor marca la asistencia de al menos un estudiante', 'error');
+                return;
+            }
+
+            if (asistenciaData.length >= 999) {
+                mostrarMensaje('Se ha alcanzado el límite máximo de 999 registros. Por favor elimina algunos registros primero.', 'error');
+                return;
+            }
+
+            btnGuardarAsistencia.disabled = true;
+            btnGuardarAsistencia.textContent = '💾 Guardando...';
+
+            const fecha = new Date().toLocaleDateString('es-ES');
+            const timestamp = new Date().toISOString();
+
+            try {
+                for (const [estudiante, estado] of Object.entries(currentAttendance)) {
+                    const registro = {
+                        id: `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+                        fecha,
+                        profesor,
+                        asignatura,
+                        nivel,
+                        estudiante,
+                        estado,
+                        timestamp
+                    };
+
+                    const result = await window.dataSdk.create(registro);
+                    if (!result.isOk) {
+                        throw new Error('Error al guardar registro');
+                    }
+                }
+
+                mostrarMensaje('Asistencia guardada correctamente', 'success');
+                
+                // Limpiar formulario
+                selectProfesor.value = '';
+                selectAsignatura.value = '';
+                selectNivel.value = '';
+                listaEstudiantes.classList.add('hidden');
+                currentAttendance = {};
+
+            } catch (error) {
+                mostrarMensaje('Error al guardar la asistencia', 'error');
+            } finally {
+                btnGuardarAsistencia.disabled = false;
+                btnGuardarAsistencia.textContent = '💾 Guardar Asistencia';
+            }
+        }
+
+        function poblarFiltros() {
+            // ... (código de poblarFiltros) ...
+            Object.keys(estudiantesPorNivel).forEach(nivel => {
+                const option = document.createElement('option');
+                option.value = nivel;
+                option.textContent = nivel;
+                filtroNivel.appendChild(option);
+            });
+        }
+
+        function actualizarReportes() {
+            // ... (código de actualizarReportes) ...
+            const nivelFiltro = filtroNivel.value;
+            const fechaFiltro = filtroFecha.value;
+
+            let datosFiltrados = asistenciaData;
+
+            if (nivelFiltro) {
+                datosFiltrados = datosFiltrados.filter(registro => registro.nivel === nivelFiltro);
+            }
+
+            if (fechaFiltro) {
+                const fechaSeleccionada = new Date(fechaFiltro).toLocaleDateString('es-ES');
+                datosFiltrados = datosFiltrados.filter(registro => registro.fecha === fechaSeleccionada);
+            }
+
+            actualizarEstadisticas(datosFiltrados);
+            actualizarTablaReportes(datosFiltrados);
+        }
+
+        function actualizarEstadisticas(datos) {
+            // ... (código de actualizarEstadisticas) ...
+            const totalRegistros = datos.length;
+            const presentes = datos.filter(r => r.estado === 'P').length;
+            const ausentes = datos.filter(r => r.estado === 'A').length;
+            const justificados = datos.filter(r => r.estado === 'J').length;
+            
+            const porcentajeAsistencia = totalRegistros > 0 ? ((presentes / totalRegistros) * 100).toFixed(1) : 0;
+
+            estadisticasGenerales.innerHTML = `
+                <div class="bg-blue-100 p-4 rounded-lg text-center">
+                    <div class="text-2xl font-bold text-blue-800">${totalRegistros}</div>
+                    <div class="text-sm text-blue-600">Total Registros</div>
+                </div>
+                <div class="bg-green-100 p-4 rounded-lg text-center">
+                    <div class="text-2xl font-bold text-green-800">${presentes}</div>
+                    <div class="text-sm text-green-600">Presentes</div>
+                </div>
+                <div class="bg-red-100 p-4 rounded-lg text-center">
+                    <div class="text-2xl font-bold text-red-800">${ausentes}</div>
+                    <div class="text-sm text-red-600">Ausentes</div>
+                </div>
+                <div class="bg-indigo-100 p-4 rounded-lg text-center">
+                    <div class="text-2xl font-bold text-indigo-800">${porcentajeAsistencia}%</div>
+                    <div class="text-sm text-indigo-600">% Asistencia</div>
+                </div>
+            `;
+        }
+
+        function actualizarTablaReportes(datos) {
+            // ... (código de actualizarTablaReportes) ...
+            if (datos.length === 0) {
+                tablaReportes.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="border border-gray-300 px-4 py-8 text-center text-gray-500">
+                            No hay registros de asistencia para mostrar
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tablaReportes.innerHTML = datos.map(registro => {
+                const estadoClass = {
+                    'P': 'bg-green-100 text-green-800',
+                    'A': 'bg-red-100 text-red-800',
+                    'J': 'bg-yellow-100 text-yellow-800'
+                }[registro.estado];
+
+                const estadoTexto = {
+                    'P': 'Presente',
+                    'A': 'Ausente',
+                    'J': 'Justificado'
+                }[registro.estado];
+
+                return `
+                    <tr class="hover:bg-gray-50">
+                        <td class="border border-gray-300 px-4 py-3">${registro.fecha}</td>
+                        <td class="border border-gray-300 px-4 py-3">${registro.profesor}</td>
+                        <td class="border border-gray-300 px-4 py-3">${registro.asignatura}</td>
+                        <td class="border border-gray-300 px-4 py-3">${registro.nivel}</td>
+                        <td class="border border-gray-300 px-4 py-3">${registro.estudiante}</td>
+                        <td class="border border-gray-300 px-4 py-3 text-center">
+                            <span class="px-2 py-1 rounded text-sm font-medium ${estadoClass}">
+                                ${estadoTexto}
+                            </span>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function mostrarMensaje(mensaje, tipo) {
+            // ... (código de mostrarMensaje) ...
+            const colores = {
+                success: 'bg-green-500 text-white',
+                error: 'bg-red-500 text-white',
+                info: 'bg-blue-500 text-white'
+            };
+
+            mensajeEstado.textContent = mensaje;
+            mensajeEstado.className = `fixed top-4 right-4 px-6 py-3 rounded-lg shadow-lg z-50 ${colores[tipo]}`;
+            mensajeEstado.classList.remove('hidden');
+
+            setTimeout(() => {
+                mensajeEstado.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Inicializar cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

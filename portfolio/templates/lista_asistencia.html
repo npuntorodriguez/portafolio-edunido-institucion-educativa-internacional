@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="text-center mb-4" style="color: #4B0082;">Sistema de Asistencia Escolar</h1>
+
+    <div class="card p-4 mb-4 shadow-sm">
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label for="select-profesor" class="form-label">Profesor</label>
+                <select id="select-profesor" class="form-select" name="profesor">
+                    {% for profesor in profesores %}
+                    <option value="{{ profesor.id }}">{{ profesor.nombre }}</option>
+                    {% endfor %}
+            </div>
+            
+            <div class="col-md-4 mb-3">
+    <label for="select-asignatura" class="form-label">Asignatura</label>
+    <select id="select-asignatura" class="form-select" name="asignatura">
+        {% for asignatura in asignaturas %}
+            <option 
+                value="{{ asignatura.id }}" 
+                data-programa-id="{{ asignatura.programa.id }}">
+                {{ asignatura.nombre }} ({{ asignatura.programa.nombre }})
+            </option>
+        {% endfor %}
+    </select>
+</div>
+            <div class="col-md-4 mb-3">
+                <label for="select-nivel" class="form-label">Nivel/Curso</label>
+                <select id="select-nivel" class="form-select" name="nivel">                      {% for nivel in niveles %}                      <option value="{{ nivel.id }}">{{ nivel.nombre }}</option>                      {% endfor %}
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center mb-3">
+        <span class="badge bg-success me-2">P = Presente</span>
+        <span class="badge bg-danger me-2">A = Ausente</span>
+        <span class="badge bg-warning text-dark">J = Justificado</span>
+      </div>
+
+    <div class="card p-4 shadow-sm">
+        <h2 class="mb-3">Lista de Estudiantes</h2>
+        
+        <div id="lista-estudiantes">
+            </div>
+
+        <template id="template-estudiante-row">
+            <div class="d-flex justify-content-between align-items-center p-2 border-bottom">
+                <span class="estudiante-nombre fs-5">Nombre del Estudiante</span>
+                <div class="btn-group btn-group-sm" role="group">
+                    <input type="radio" class="btn-check" value="P" autocomplete="off" checked>
+                    <label class="btn btn-outline-success">P</label>
+                    
+                    <input type="radio" class="btn-check" value="A" autocomplete="off">
+                    <label class="btn btn-outline-danger">A</label>
+
+                    <input type="radio" class="btn-check" value="J" autocomplete="off">
+                    <label class="btn btn-outline-warning">J</label>
+                </div>
+            </div>
+        </template>
+    </div>
+
+    <div class="text-center mt-4">
+        <button id="guardar-asistencia-btn" class="btn btn-success btn-lg">
+            Guardar Asistencia
+        </button>
+    </div>
+
+</div>
+
+{{ estudiantes_json|json_script:"estudiantes_data" }}
+
+{% csrf_token %}
+
+<script src="{% static 'portfolio/scripts.js' %}"></script>
+
+<style>
+    .btn-group-sm > .btn, .btn-sm { padding: .25rem .5rem; font-size: .875rem; border-radius: .2rem; }
+    .btn-outline-success, .btn-outline-danger, .btn-outline-warning { border-width: 2px; }
+</style>
+{% endblock content %}
