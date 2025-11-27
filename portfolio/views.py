@@ -4,8 +4,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.http import JsonResponse, HttpResponse
 from django.contrib.auth.decorators import login_required, user_passes_test
 from datetime import date, datetime
-import requests
-import pytz
+from zoneinfo import ZoneInfo
 import traceback 
 
 # Importamos los modelos (Ajustamos Nivel, Programa, Asignatura)
@@ -49,8 +48,7 @@ def asistencia_view(request):
             asignatura_clase = get_object_or_404(Asignatura, pk=int(asignatura_id))
 
             # 2. Determinar la fecha de asistencia
-            tz = pytz.timezone('America/Santiago') 
-            fecha_hoy = datetime.now(tz).date()
+            fecha_hoy = datetime.now(ZoneInfo("America/Santiago")).date()
 
             # 3. CRÍTICO: Obtener el ID del Programa al que pertenece la Asignatura
             programa_id_clase = asignatura_clase.programa_id
